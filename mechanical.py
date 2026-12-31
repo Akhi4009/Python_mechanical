@@ -63,3 +63,50 @@ while chosen_exit not in available_exit:
         print("Game over")
         break
 print("are not you glad you got out of there")
+import random
+
+answer = random.randint(1,10)
+print(answer)
+guess = 0
+while guess != answer:
+    guess = int(input("Guess the number"))
+    if guess == 0:break
+    if guess == answer:
+        print("Correct")
+        break
+    else:
+        if guess < answer:
+            print("Too low")
+        else:
+            print("Too high")
+
+# Binary Search
+
+low = 1
+high = 1000
+print("Please think of a number between {} and {}".format(low,high))
+input("Press enter to start")
+gusses = 1
+while low!=high:
+    guess = low + ( high-low)//2
+    high_low = input(" My guess is {}. Should I guess higher or lower? "
+                     "Enter h or l, or c if my answer is correct "
+                     .format(guess)).casefold()
+    if high_low == "h":
+        low = guess + 1
+    elif high_low == "l":
+        high = guess - 1
+    elif high_low == "c":
+        print("I got it in {} gusses!".format(gusses))
+        break
+    else:
+        print("Please enter h or l or c")
+        continue
+    gusses += 1
+
+print("Your number is {}".format(low))
+print("I got it in {} gusses!".format(gusses))
+
+
+
+
