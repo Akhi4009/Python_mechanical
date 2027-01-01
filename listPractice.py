@@ -16,9 +16,8 @@ while current_choice != "0":
             computer_parts.append("Power Supply")
     else:
         print("Please add options from the list below:")
-        for part in available_parts:
-            print("{0}: {1}".format(available_parts.index(part) +1, part))
-
+        for number,part in enumerate(available_parts, start=1):
+            print(f"{number}: {part}")
     current_choice = input("Please enter your choice: ")
 print(f"Current list: {computer_parts}")
 
