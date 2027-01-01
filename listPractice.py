@@ -1,23 +1,18 @@
 current_choice = ""
 available_parts = ["CPU", "GPU", "RAM", "Motherboard", "Power Supply"]
 computer_parts = []
+valid_choices = [str(i) for i in range(1, len(available_parts) + 1)]
+# print(valid_choices)
 while current_choice != "0":
-    if current_choice in "12345":
+    if current_choice in valid_choices:
         print(f"Adding {current_choice} to the list.")
-        if current_choice == "1":
-            computer_parts.append("CPU")
-        elif current_choice == "2": 
-            computer_parts.append("GPU")
-        elif current_choice == "3":
-            computer_parts.append("RAM")
-        elif current_choice == "4": 
-            computer_parts.append("Motherboard")
-        elif current_choice == "5":
-            computer_parts.append("Power Supply")
+        index = int(current_choice) - 1
+        computer_parts.append(available_parts[index])
     else:
         print("Please add options from the list below:")
         for number,part in enumerate(available_parts, start=1):
             print(f"{number}: {part}")
     current_choice = input("Please enter your choice: ")
 print(f"Current list: {computer_parts}")
+
 
