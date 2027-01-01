@@ -103,9 +103,9 @@ while low!=high:
         print("Please enter h or l or c")
         continue
     gusses += 1
-
-print("Your number is {}".format(low))
-print("I got it in {} gusses!".format(gusses))
+else:
+    print("Your number is {}".format(low))
+    print("I got it in {} gusses!".format(gusses))
 
 
 
