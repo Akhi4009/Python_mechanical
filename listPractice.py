@@ -70,3 +70,64 @@ colors.clear()           # remove everything
 print(colors)
 
 
+items = ["pen", "book", "ruler"]
+
+print(len(items))          # 3
+print("book" in items)     # True
+print("phone" not in items)  # True
+
+for item in items:
+    print(item)
+
+for index, item in enumerate(items):
+    print(f"{index}: {item}")
+
+values = [0, 1, 2, 3, 4, 5]
+
+print(values[1:4])  # [1, 2, 3]
+print(values[:3])   # [0, 1, 2]
+print(values[3:])   # [3, 4, 5]
+print(values[::2])  # [0, 2, 4]
+print(values[::-1]) # reversed copy
+
+scores = [40, 10, 30, 20]
+
+scores.sort()      # changes the list
+print(scores)
+scores.sort(reverse=True)     # descending order
+print(scores)
+
+new_scores = sorted(scores)   # returns a new sorted list
+print(new_scores)
+scores.reverse()              # reverses the current order
+print(scores)
+print(new_scores)
+
+words = ["pear", "fig", "watermelon"]
+print(sorted(words, key=len))
+print(words)
+
+square = [ number**2 for number in range(10)]
+print(square)
+
+even_square = [number**2 for number in range(10) if number%2==0]
+odd_square =[number**2 for number in range(10) if number%2!=0]
+print(even_square)
+print(odd_square)
+
+values = [8, 3, 12, 5]
+
+print(min(values))  # 3
+print(max(values))  # 12
+print(sum(values))  # 28
+print(any(value > 10 for value in values))  # True
+print(all(value > 0 for value in values))   # True
+
+point = [4, 9]
+x, y = point
+print(x, y)
+
+first, *middle, last = [1, 2, 3, 4, 5]
+print(first, middle, last)
+# first = 1, middle = [2, 3, 4], last = 5
+
